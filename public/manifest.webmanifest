@@ -1,0 +1,14 @@
+{
+  "name": "GS25 · Kiểm date",
+  "short_name": "Kiểm date",
+  "description": "Theo dõi hạn sử dụng sản phẩm GS25",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#f6f7f9",
+  "lang": "vi",
+  "icons": [
+    { "src": "./gs25-mark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

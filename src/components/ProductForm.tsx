@@ -62,14 +62,21 @@ export default function ProductForm({ initialProduct, suggestedName, scannedBarc
           <div className="field-group">
             <label htmlFor="barcode">Mã vạch <span className="optional-label">Không bắt buộc</span></label>
             <div className="barcode-input-row">
-              <div className="input-with-icon"><Barcode size={18} /><input id="barcode" value={barcode} onChange={(e) => setBarcode(e.target.value)} placeholder="Quét hoặc nhập mã vạch" inputMode="numeric" /></div>
+              <div className="input-with-icon input-with-clear">
+                <Barcode size={18} />
+                <input id="barcode" value={barcode} onChange={(e) => setBarcode(e.target.value)} placeholder="Quét hoặc nhập mã vạch" inputMode="numeric" />
+                {barcode && <button type="button" className="input-clear-button" onClick={() => setBarcode('')} aria-label="Xóa mã vạch"><X size={15} /></button>}
+              </div>
               <button className="scan-button" type="button" onClick={onScan}><Camera size={18} /><span>Quét</span></button>
             </div>
           </div>
 
           <div className="field-group">
             <label htmlFor="product-name">Tên sản phẩm</label>
-            <input id="product-name" className="text-input" value={name} onChange={(e) => setName(e.target.value)} placeholder="Ví dụ: Sữa tươi ít đường" autoFocus />
+            <div className="text-input-with-clear">
+              <input id="product-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Ví dụ: Sữa tươi ít đường" autoFocus />
+              {name && <button type="button" className="input-clear-button" onClick={() => setName('')} aria-label="Xóa tên sản phẩm"><X size={15} /></button>}
+            </div>
           </div>
 
           <div className="form-grid">

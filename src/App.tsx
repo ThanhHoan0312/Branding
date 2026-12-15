@@ -70,10 +70,21 @@ function App() {
 
   useEffect(() => {
     if (!formOpen && !scannerOpen && !settingsOpen) return;
+    const scrollY = window.scrollY;
     const previousOverflow = document.body.style.overflow;
+    const previousPosition = document.body.style.position;
+    const previousTop = document.body.style.top;
+    const previousWidth = document.body.style.width;
     document.body.style.overflow = 'hidden';
+    document.body.style.position = 'fixed';
+    document.body.style.top = `-${scrollY}px`;
+    document.body.style.width = '100%';
     return () => {
       document.body.style.overflow = previousOverflow;
+      document.body.style.position = previousPosition;
+      document.body.style.top = previousTop;
+      document.body.style.width = previousWidth;
+      window.scrollTo(0, scrollY);
     };
   }, [formOpen, scannerOpen, settingsOpen]);
 
@@ -382,7 +393,10 @@ function App() {
             </div>
             <div className="field-group">
               <label htmlFor="api-url">Apps Script Web App URL</label>
-              <input id="api-url" className="text-input" value={draftApiUrl} onChange={(event) => setDraftApiUrl(event.target.value)} placeholder="https://script.google.com/macros/s/.../exec" autoCapitalize="none" autoCorrect="off" />
+              <div className="text-input-with-clear">
+                <input id="api-url" value={draftApiUrl} onChange={(event) => setDraftApiUrl(event.target.value)} placeholder="https://script.google.com/macros/s/.../exec" autoCapitalize="none" autoCorrect="off" />
+                {draftApiUrl && <button type="button" className="input-clear-button" onClick={() => setDraftApiUrl('')} aria-label="Xóa URL Apps Script"><X size={15} /></button>}
+              </div>
               <p className="helper-text">Dán đường dẫn kết thúc bằng <code>/exec</code>. URL được lưu trên thiết bị này.</p>
             </div>
             <div className="settings-note"><AlertTriangle size={17} /><p>Endpoint hiện cần trả về danh sách sản phẩm theo cấu trúc mà ứng dụng đọc được. Không chia sẻ công khai đường dẫn Apps Script vì người có link có thể truy cập dữ liệu.</p></div>

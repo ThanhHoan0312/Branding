@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gs25-date-v1';
+const CACHE_NAME = 'gs25-date-v2';
 const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './gs25-mark.svg'];
 
 self.addEventListener('install', (event) => {

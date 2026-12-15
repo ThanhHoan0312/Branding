@@ -69,6 +69,15 @@ function App() {
   }, [products]);
 
   useEffect(() => {
+    if (!formOpen && !scannerOpen && !settingsOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [formOpen, scannerOpen, settingsOpen]);
+
+  useEffect(() => {
     localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settings));
   }, [settings]);
 

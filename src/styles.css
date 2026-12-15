@@ -21,12 +21,13 @@
   --green: #237a56;
   --green-soft: #eaf6f0;
   font-optical-sizing: auto;
+  -webkit-text-size-adjust: 100%;
 }
 
 * { box-sizing: border-box; }
 html { min-width: 320px; background: var(--canvas); }
-body { margin: 0; min-width: 320px; min-height: 100vh; }
-button, input, select { font: inherit; }
+body { margin: 0; min-width: 320px; min-height: 100vh; min-height: 100dvh; }
+button, input, select { font: inherit; touch-action: manipulation; }
 button { cursor: pointer; }
 button:disabled { cursor: not-allowed; opacity: .5; }
 button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid rgba(24, 57, 87, .18); outline-offset: 2px; }
@@ -35,6 +36,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
   width: 100%;
   max-width: 560px;
   min-height: 100vh;
+  min-height: 100dvh;
   margin: 0 auto;
   padding: 0 20px calc(104px + env(safe-area-inset-bottom));
   background: var(--canvas);
@@ -213,6 +215,26 @@ h1, h2, p { margin-top: 0; }
 .scanner-hint { justify-content: center; margin-top: 13px; }
 .inline-error { display: flex; align-items: flex-start; gap: 7px; margin-top: 13px; color: var(--red); font-size: 10px; line-height: 1.5; }
 .inline-error svg { flex: 0 0 18px; }
+.scanner-actions { display: grid; grid-template-columns: auto 1fr; gap: 8px; margin-top: 12px; }
+.scanner-tool-button, .capture-button { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; border-radius: 10px; font-size: 12px; font-weight: 800; }
+.scanner-tool-button { padding: 0 12px; border: 1px solid #dde4ea; color: var(--navy); background: #fff; }
+.capture-button { border: 1px solid var(--navy); color: #fff; background: var(--navy); }
+
+@media (max-width: 699px) {
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+  .search-field input,
+  .month-select,
+  .input-with-icon input,
+  .text-input {
+    font-size: 16px !important;
+  }
+  .bottom-sheet,
+  .scanner-panel {
+    max-height: 92dvh;
+  }
+}
 
 @media (min-width: 700px) {
   body { padding: 26px 0; }
